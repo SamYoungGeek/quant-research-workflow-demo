@@ -1,0 +1,57 @@
+[
+  {
+    "id": "PUBLIC-DATA-v1",
+    "title": "Synthetic data only",
+    "tags": [
+      "synthetic",
+      "合成",
+      "data source",
+      "数据来源"
+    ],
+    "text": "All observations are generated locally as deterministic fictional lab measurements. No external data is read.",
+    "source": "src/workflow.mjs#makeSyntheticSeries"
+  },
+  {
+    "id": "PUBLIC-QA-v1",
+    "title": "Input quality checks",
+    "tags": [
+      "validate",
+      "duplicate",
+      "malformed",
+      "质检",
+      "重复",
+      "数据质量"
+    ],
+    "text": "Validation rejects invalid calendar dates, duplicate dates, and nonfinite numeric measurements. Valid observations are sorted by day.",
+    "source": "src/workflow.mjs#validateAndSort"
+  },
+  {
+    "id": "PUBLIC-SPLIT-v1",
+    "title": "Chronological holdout",
+    "tags": [
+      "training",
+      "holdout",
+      "leakage",
+      "split",
+      "切分",
+      "留出",
+      "泄漏"
+    ],
+    "text": "Earlier observations form the training set and later observations form the holdout. The benchmark is fitted only on training observations.",
+    "source": "src/workflow.mjs#evaluate"
+  },
+  {
+    "id": "PUBLIC-METRIC-v1",
+    "title": "Evaluation metric",
+    "tags": [
+      "mae",
+      "benchmark",
+      "metric",
+      "误差",
+      "指标",
+      "基线"
+    ],
+    "text": "The benchmark is the training mean. Mean absolute error averages the absolute deviations from that fixed benchmark in the holdout.",
+    "source": "src/workflow.mjs#evaluate"
+  }
+]
